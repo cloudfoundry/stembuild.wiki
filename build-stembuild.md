@@ -29,8 +29,8 @@ To generate the correct files in linux:
 
 Other environments are similar. **Be certain to use the correct librsync branch depending on the OS you are targeting** 
 
-**The windows branch does attempt to build the rdiff executable
-    and does not require the BZIP2 and ZLIB libraries**
+* Note: The windows branch does attempt to build the rdiff executable
+    and does not require the BZIP2 and ZLIB libraries*
 
 # Troubleshooting
 ```
