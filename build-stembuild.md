@@ -6,7 +6,7 @@
 * `librsync` https://github.com/charlievieth/librsync
 * `cmake` https://cmake.org/
 
-Stembuild applies a binary diff to a source vhd and creates a stemcell. The binary diff creation is dependent upon `rdiff` (located in librsync). `rdiff` is dependenant on (POP3) which is not supported in windows. In order to get around this, a shim has been written in go that is not dependent upon POP3.
+Stembuild applies a binary diff to a source vhd and creates a stemcell. The binary diff creation is dependent upon `rdiff` (located in librsync). `rdiff` is dependenant upon (POP3) which is not supported in windows. In order to get around this, a shim has been written in go that is not dependent upon POP3.
 
 # Cmake
 Cmake is used to create the necessary header files so that compilation can succeed. You should only have to generate these files once since we only care about the rdiff files. 
