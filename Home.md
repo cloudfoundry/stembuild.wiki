@@ -1,1 +1,1 @@
-Welcome to the stembuild wiki!
+[Compilation](https://github.com/pivotal-cf-experimental/stembuild/wiki/build-stembuild)
