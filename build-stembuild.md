@@ -27,7 +27,8 @@ To generate the correct files in linux:
 2) copy all source and header files from `librsync/build/src` into `stembuild/rdiff/`
 3) remove rdiff/rdiff.c (this is because we have rewritten this in go `rdiff.go`)
 
-Other environments are similar. Use your best judgment or fill in the details here. 
+Other environments are similar. **Be certain to use the correct librsync branch depending on the OS you are targeting** 
+
 **The windows branch does attempt to build the rdiff executable
     and does not require the BZIP2 and ZLIB libraries**
 
