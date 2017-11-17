@@ -1,5 +1,5 @@
 # Build Instructions
-*Note: you can only build on your host OS. you cannot cross compile.*
+*Note: you can only build on your host OS. You cannot cross compile.*
 
 # Requirements
 * `ovftool` (VMWare) on your path
