@@ -14,8 +14,8 @@ Cmake is used to create the necessary header files so that compilation can succe
 To generate the correct files in linux:
 
 1) check out the correct librsync branch
-    (Linux and Darwin) mingw64-fseeko64-v2.0.0
-    (Windows) mingw64-fseeko64-v2.0.0-windows
+    * (Linux and Darwin) mingw64-fseeko64-v2.0.0
+    * (Windows) mingw64-fseeko64-v2.0.0-windows
 1) open cmake
 1) set source folder to librsync
 1) set destination folder to librsync/build
