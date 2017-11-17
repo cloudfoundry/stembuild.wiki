@@ -31,7 +31,7 @@ Other environments are similar. Use your best judgment or fill in the details he
 **The windows branch does attempt to build the rdiff executable
     and does not require the BZIP2 and ZLIB libraries**
 
-#Troubleshooting
+# Troubleshooting
 ```
 librsync: ERROR: (rs_file_copy_cb) seek failed: Invalid argument
 renaming stemcell to bosh-stemcell-1200.9.4-build.7-vsphere-esxi-windows2012R2-go_agent.tgz
