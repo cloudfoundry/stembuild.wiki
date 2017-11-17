@@ -1,79 +1,32 @@
-## stembuild: build your stemcells
+# Build Instructions
+*Note: you can only build on your host OS. you cannot cross compile.*
 
 # Requirements
-
-Needs:
-
 * `ovftool` (VMWare) on your path
-* clone librsync (Linux and Darwin): https://github.com/charlievieth/librsync/tree/mingw64-fseeko64-v2.0.0
-* clone librsync (Windows): https://github.com/charlievieth/librsync/tree/mingw64-fseeko64-v2.0.0-windows
-  * The windows branch does attempt to build the rdiff executable
-    and does not require the BZIP2 and ZLIB libraries.
+* `librsync` https://github.com/charlievieth/librsync
+* cmake
 
+Stembuild applies a binary diff to a source vhd and creates a stemcell. The binary diff creation is dependent upon `rdiff` (located in librsync), and is why stembuild cannot be cross compiled. This is because one of the `rdiff` dependencies (POP3) is not supported in windows. In order to get around this, a shim has been written in go that is not dependent upon POP3.
 
+# Cmake
+Cmake is used to create the necessary header files so that compilation can succeed. You should only have to generate these files once since we only care about the rdiff files. 
 
-# Build Instructions
-Note: you can only build on your host OS. you cannot cross compile.
+To generate the correct files in linux:
 
-1) download cmake
+1) check out the correct librsync branch
+2) (Linux and Darwin) mingw64-fseeko64-v2.0.0
+2) (Windows) mingw64-fseeko64-v2.0.0-windows
+1) open cmake
 1) set source folder to librsync
 1) set destination folder to librsync/build
 1) set CMAKE_INSTALL_PREFIX=librsync/install
 1) set CMAKE_BUILD_TYPE=release
 1) click configure
-1) click generate
-2) copy all source and header files from librsync/src into rdiff/
-2) copy all source and header files from librsync/build/src into rdiff/
-3) remove rdiff/rdiff.c
+1) click generate (this generates the .h files)
+2) copy all source and header files from `librsync/src` into `stembuild/rdiff/`
+2) copy all source and header files from `librsync/build/src` into `stembuild/rdiff/`
+3) remove rdiff/rdiff.c (this is because we have rewritten this in go `rdiff.go`)
 
-# This is only here as an example and has not been tested!
-#
-# This *must* be run from the rdiff directory where this
-# file is located!
-
-# Use this fork of librsync: https://github.com/charlievieth/librsync/tree/mingw64-fseeko64-v2.0.0
-#
-# Root directory of librsync
-: "${LIBRSYNC_DIR:?Need to set LIBRSYNC_DIR non-empty}"
-
-if [[ ! -d "$LIBRSYNC_DIR" ]]; then
-	echo "Invalid LIBRSYNC_DIR: $LIBRSYNC_DIR"
-fi
-
-# Directory where generated Makefile and generate source code will
-# be saved.
-LIBRSYNC_BUILD_DIR="$LIBRSYNC_DIR/build"
-
-mkdir "$LIBRSYNC_BUILD_DIR"
-
-if [[ ! -d "$LIBRSYNC_BUILD_DIR" ]]; then
-	echo "Invalid LIBRSYNC_BUILD_DIR: $LIBRSYNC_BUILD_DIR"
-fi
-
-# # This is where the library would be saved if 'make' is ran on the
-# # resulting build files.  This is not actually used, but is good to
-# # set (in case someone decides to run 'make install') as it prevents
-# # overwriting the librsync library in /usr/local.
-LIBRSYNC_INSTALL_DIR="$LIBRSYNC_DIR/install"
-
-mkdir "$LIBRSYNC_INSTALL_DIR"
-
-# Run cmake
-pushd "$LIBRSYNC_BUILD_DIR"
-	cmake \
-	  -DCMAKE_INSTALL_PREFIX:PATH="$LIBRSYNC_INSTALL_DIR" \
-	  -DCMAKE_BUILD_TYPE:STRING="Release" \
-	  "$LIBRSYNC_DIR"
-popd
-
-# Remove any C source code artifacts from rdiff directory.
-rm -vf *.[ch]
-
-# We need glob expansion - so $LIBRSYNC_DIR better not contain
-# any spaces!!
-cp $LIBRSYNC_BUILD_DIR/src/*.[ch] .
-cp $LIBRSYNC_DIR/src/*.[ch] .
-
-rm -v rdiff.c
-
-
+Other environments are similar. Use your best judgment or fill in the details here. 
+**The windows branch does attempt to build the rdiff executable
+    and does not require the BZIP2 and ZLIB libraries**
