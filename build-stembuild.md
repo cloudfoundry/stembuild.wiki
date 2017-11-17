@@ -30,3 +30,12 @@ To generate the correct files in linux:
 Other environments are similar. Use your best judgment or fill in the details here. 
 **The windows branch does attempt to build the rdiff executable
     and does not require the BZIP2 and ZLIB libraries**
+
+#Troubleshooting
+```
+librsync: ERROR: (rs_file_copy_cb) seek failed: Invalid argument
+renaming stemcell to bosh-stemcell-1200.9.4-build.7-vsphere-esxi-windows2012R2-go_agent.tgz
+librsync: ERROR: (rs_job_complete) patch job failed: IO error
+Error: RS_IO_ERROR: IO error
+```
+This is because you did not use the correct branch when compiling. Use the Windows branch for Windows, and the default branch for the others. 
