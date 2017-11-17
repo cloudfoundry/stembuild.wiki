@@ -4,7 +4,7 @@
 # Requirements
 * `ovftool` (VMWare) on your path
 * `librsync` https://github.com/charlievieth/librsync
-* cmake
+* `cmake` https://cmake.org/
 
 Stembuild applies a binary diff to a source vhd and creates a stemcell. The binary diff creation is dependent upon `rdiff` (located in librsync), and is why stembuild cannot be cross compiled. This is because one of the `rdiff` dependencies (POP3) is not supported in windows. In order to get around this, a shim has been written in go that is not dependent upon POP3.
 
