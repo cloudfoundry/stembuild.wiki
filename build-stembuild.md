@@ -1,12 +1,15 @@
 # Build Instructions
 *Note: you can only build on your host OS. You cannot cross compile.*
 
-Stembuild applies a binary diff to a source vhd and creates a stemcell. The binary diff creation is dependent upon `rdiff` (located in librsync). `rdiff` is dependenant upon (POP3) which is not supported in windows. In order to get around this, a shim has been written in go that is not dependent upon POP3.
+Stembuild applies a binary diff to a source vhd and creates a stemcell. The binary diff creation is dependent upon `rdiff` (located in librsync). `rdiff` is dependent upon (POP3) which is not supported in windows. In order to get around this, a shim has been written in go that is not dependent upon POP3.
 
 # Requirements
 * `ovftool` (VMWare) on your path
 * `librsync` https://github.com/charlievieth/librsync
 * `cmake` https://cmake.org/
+* `MinGW` https://sourceforge.net/projects/mingw-w64/ - Ensure the installation architecture is x86_64 and it is saved in a custom installation directory with no spaces in the path. Also, add the bin directory to the system path.
+* `git` https://git-scm.com/download/win - Ensure git is installed in a custom installation directory with no spaces in the path. Update the system path with the git.
+* `Strawberry Perl` http://strawberryperl.com/ - Verify the additions to the system path for strawberry perl are after the MinGW bin.
 
 # Cmake
 Cmake is used to create the necessary header files so that compilation can succeed. You should only have to generate these files once since we only care about the rdiff files. 
@@ -22,10 +25,11 @@ To generate the correct files in linux:
 1) set CMAKE_INSTALL_PREFIX=librsync/install
 1) set CMAKE_BUILD_TYPE=release
 1) click configure
+1) select MinGW Makefiles as the generator for the project.
 1) click generate (this generates the .h files)
-2) copy all source and header files from `librsync/src` into `stembuild/rdiff/`
-2) copy all source and header files from `librsync/build/src` into `stembuild/rdiff/`
-3) remove rdiff/rdiff.c (this is because we have rewritten this in go `rdiff.go`)
+1) copy all source and header files from `librsync/src` into `stembuild/rdiff/`
+1) copy all source and header files from `librsync/build/src` into `stembuild/rdiff/`
+1) remove rdiff/rdiff.c (this is because we have rewritten this in go `rdiff.go`)
 
 Other environments are similar. **Be certain to use the correct librsync branch depending on the OS you are targeting** 
 
