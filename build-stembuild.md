@@ -4,7 +4,7 @@
 Stembuild applies a binary diff to a source vhd and creates a stemcell. The binary diff creation is dependent upon `rdiff` (located in librsync). `rdiff` is dependent upon (POP3) which is not supported in windows. In order to get around this, a shim has been written in go that is not dependent upon POP3.
 
 # Requirements
-* `ovftool` (VMWare) on your path
+* `ovftool` https://my.vmware.com/web/vmware/details?downloadGroup=OVFTOOL400&productId=353 on your path
 * `librsync` https://github.com/charlievieth/librsync
 * `cmake` https://cmake.org/
 * `MinGW` https://sourceforge.net/projects/mingw-w64/ - Ensure the installation architecture is x86_64 and it is saved in a custom installation directory with no spaces in the path. Also, add the bin directory to the system path.
