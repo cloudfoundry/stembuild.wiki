@@ -10,7 +10,8 @@ Stembuild applies a binary diff to a source vhd and creates a stemcell. The bina
 * `MinGW` https://sourceforge.net/projects/mingw-w64/ - Ensure the installation architecture is x86_64 and it is saved in a custom installation directory with no spaces in the path. Also, add the bin directory to the system path.
 * `git` https://git-scm.com/download/win - Ensure git is installed in a custom installation directory with no spaces in the path. Update the system path with the git.
 * `Strawberry Perl` http://strawberryperl.com/ - Verify the additions to the system path for strawberry perl are after the MinGW bin.
-* `stembuild` `go get github.com/pivotal-cf-experimental/stembuild`
+* `golang` https://golang.org/dl/
+* `stembuild`: `go get github.com/pivotal-cf-experimental/stembuild`
 
 # Cmake
 Cmake is used to create the necessary header files so that compilation can succeed. You should only have to generate these files once since we only care about the rdiff files. 
