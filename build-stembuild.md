@@ -33,6 +33,7 @@ To generate the correct files in linux:
 1) copy all source and header files from `librsync/src` into `stembuild/rdiff/`
 1) copy all source and header files from `librsync/build/src` into `stembuild/rdiff/`
 1) remove rdiff/rdiff.c (this is because we have rewritten this in go `rdiff.go`)
+1) `go install` puts the stembuild executable into `$GOPATH/bin`
 
 Other environments are similar. **Be certain to use the correct librsync branch depending on the OS you are targeting** 
 
