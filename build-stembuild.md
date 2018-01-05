@@ -11,6 +11,7 @@ Stembuild applies a binary diff to a source vhd and creates a stemcell. The bina
 * `git` https://git-scm.com/download/win - Ensure git is installed in a custom installation directory with no spaces in the path. Update the system path with the git.
 * `Strawberry Perl` http://strawberryperl.com/ - Verify the additions to the system path for strawberry perl are after the MinGW bin.
 * `golang` https://golang.org/dl/
+  * [Set your GOPATH](https://github.com/golang/go/wiki/SettingGOPATH)
 * `stembuild`: `go get github.com/pivotal-cf-experimental/stembuild`
 
 # Cmake
