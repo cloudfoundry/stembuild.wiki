@@ -22,7 +22,6 @@ Stembuild applies a binary diff to a source vhd and creates a stemcell. The bina
 * `git` https://git-scm.com/download/win
   1) USE THE DEFAULTS (WITH ONE EXCEPTION)
       * install to `C:\Git` or any other path without spaces
-  1) Update the system path with the git
 * `Strawberry Perl` http://strawberryperl.com/
   1) Verify the additions to the system path for strawberry perl are after the MinGW bin
 
