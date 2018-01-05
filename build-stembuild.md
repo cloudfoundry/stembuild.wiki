@@ -15,15 +15,16 @@ Stembuild applies a binary diff to a source vhd and creates a stemcell. The bina
 ## Additional requirements for Windows
 * `cmake` https://cmake.org/
 * `MinGW` https://sourceforge.net/projects/mingw-w64/
+  1) From within the VM, download the installer executable
   1) Select `x86_64` as the Architecture
-  1) Do not use the default root directory (Program Files); use something without spaces (this will save you a lifetime of pain if you decide to compile something that uses `Makefile`s) for example `C:\mingw\mingw-w64\x86_64-7.2.0-posix-seh-rt_v5-rev1`
-  1) Add `gcc` and friends to the path (for the above install location you would add `C:\mingw\mingw-w64\x86_64-7.2.0-posix-seh-rt_v5-rev1\mingw64\bin` to the system path) before the strawberry `gcc` path.
+  1) Do not use the default root directory (Program Files); use something without spaces (this will save you a lifetime of pain if you decide to compile something that uses `Makefile`s) for example `C:\mingw-w64\x86_64-7.2.0-posix-seh-rt_v5-rev1`
+  1) Add `gcc` and friends to the path (for the above install location you would add `C:\mingw-w64\x86_64-7.2.0-posix-seh-rt_v5-rev1\mingw64\bin` to the system path) before the strawberry `gcc` path
 * `git` https://git-scm.com/download/win
   1) USE THE DEFAULTS (WITH ONE EXCEPTION)
       * install to `C:\Git` or any other path without spaces
-  1) Update the system path with the git.
+  1) Update the system path with the git
 * `Strawberry Perl` http://strawberryperl.com/
-  1) Verify the additions to the system path for strawberry perl are after the MinGW bin.
+  1) Verify the additions to the system path for strawberry perl are after the MinGW bin
 
 # CMake
 CMake is used to create the necessary header files so that compilation can succeed. You should only have to generate these files once since we only care about the rdiff files. 
