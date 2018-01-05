@@ -12,7 +12,7 @@ Stembuild applies a binary diff to a source vhd and creates a stemcell. The bina
 * `Strawberry Perl` http://strawberryperl.com/ - Verify the additions to the system path for strawberry perl are after the MinGW bin.
 * `golang` https://golang.org/dl/
   * [Set your GOPATH](https://github.com/golang/go/wiki/SettingGOPATH)
-* `stembuild`: `go get github.com/pivotal-cf-experimental/stembuild`
+* `stembuild` https://github.com/pivotal-cf-experimental/stembuild
 
 # Cmake
 Cmake is used to create the necessary header files so that compilation can succeed. You should only have to generate these files once since we only care about the rdiff files. 
