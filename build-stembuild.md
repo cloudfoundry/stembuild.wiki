@@ -52,6 +52,14 @@ Other environments are similar. **Be certain to use the correct librsync branch 
 * Note: The windows branch does attempt to build the rdiff executable
     and does not require the BZIP2 and ZLIB libraries*
 
+## Using the CMake CLI
+
+You can also generate the headers using `cmake` from the command line. The following command will generate `*.h` files under `src` in your current directory:
+
+```
+cmake -D CMAKE_INSTALL_PREFIX=librsync/install -D CMAKE_BUILD_TYPE=release -G "MinGW Makefiles" <path-to-librsync>
+```
+
 # Troubleshooting
 ```
 librsync: ERROR: (rs_file_copy_cb) seek failed: Invalid argument
