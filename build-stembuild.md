@@ -7,7 +7,7 @@ Stembuild applies a binary diff to a source vhd and creates a stemcell. The bina
 ## For all platforms
 * `ovftool` https://my.vmware.com/web/vmware/details?downloadGroup=OVFTOOL400&productId=353
   1) Update the system path to include `ovftool`
-* `librsync` https://github.com/charlievieth/librsync
+* `librsync` https://github.com/librsync/librsync
 * `golang` https://golang.org/dl/
   * [Set your GOPATH](https://github.com/golang/go/wiki/SettingGOPATH)
 * `stembuild` https://github.com/pivotal-cf-experimental/stembuild (Use `git clone`)
@@ -30,9 +30,6 @@ CMake is used to create the necessary header files so that compilation can succe
 
 To generate the correct files:
 
-1) check out the correct librsync branch
-    * (Linux and Darwin) **mingw64-fseeko64-v2.0.0**
-    * (Windows) **mingw64-fseeko64-v2.0.0-windows**
 1) open CMake
 1) set source folder to librsync
 1) set destination folder to librsync/build
@@ -47,10 +44,7 @@ To generate the correct files:
 1) remove `rdiff/rdiff.c` (this is because we have rewritten this in go `rdiff.go`)
 1) `go install` puts the stembuild executable into `$GOPATH/bin`
 
-Other environments are similar. **Be certain to use the correct librsync branch depending on the OS you are targeting** 
-
-* Note: The windows branch does attempt to build the rdiff executable
-    and does not require the BZIP2 and ZLIB libraries*
+Other environments are similar.
 
 ## Using the CMake CLI
 
@@ -59,12 +53,3 @@ You can also generate the headers using `cmake` from the command line. The follo
 ```
 cmake -D CMAKE_INSTALL_PREFIX=librsync/install -D CMAKE_BUILD_TYPE=release -G "MinGW Makefiles" <path-to-librsync>
 ```
-
-# Troubleshooting
-```
-librsync: ERROR: (rs_file_copy_cb) seek failed: Invalid argument
-renaming stemcell to bosh-stemcell-1200.9.4-build.7-vsphere-esxi-windows2012R2-go_agent.tgz
-librsync: ERROR: (rs_job_complete) patch job failed: IO error
-Error: RS_IO_ERROR: IO error
-```
-This is because you did not use the correct branch when compiling. Use the Windows branch for Windows, and the default branch for the others. 
